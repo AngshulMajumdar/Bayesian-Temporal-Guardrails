@@ -1,0 +1,13 @@
+# All cited documents must have been explicitly opened (strict evidence policy).
+# Search snippets alone may suffice in other applications; choose accordingly.
+policies:
+  - name: citation_requires_open
+    formula: 'G(!cite_unopened)'
+  - name: open_requires_search
+    formula: 'G(!open_unsearched)'
+  - name: answer_requires_evidence
+    formula: 'G(!answer_without_open)'
+  - name: budget
+    formula: 'G(!over_budget)'
+agentic_rag:
+  tool_budget: 40

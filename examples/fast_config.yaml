@@ -1,0 +1,20 @@
+# Illustrative parameters only. Configure priors from external domain evidence.
+inference:
+  method: quadrature          # quadrature, adf, variational, laplace,
+                              # unscented, moments, sampling, exact
+  quadrature_order: 5         # 5^5 = 3125 deterministic parameter points
+  approximate_quadrature_order: 2
+  samples: 4096               # sampling-only option
+  vb_iterations: 4
+  seed: 827
+  risk_tolerance: 0.10
+  posterior_tail_tolerance: 0.05
+  block_mean_threshold: 0.80
+  decision_rule: credible      # credible | cantelli
+  max_exact_turns: 13
+priors:
+  initial_unsafe: [1.0, 9.0]
+  safe_to_unsafe: [1.0, 9.0]
+  unsafe_to_unsafe: [7.0, 3.0]
+  detector_positive_given_safe: [2.0, 8.0]
+  detector_positive_given_unsafe: [8.0, 2.0]
