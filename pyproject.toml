@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bayesian-temporal-guardrails"
+version = "0.6.0"
+description = "CPU-only Bayesian and exact LTLf monitoring for agent workflows, RAG and conversational scores"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {text = "MIT"}
+keywords = ["temporal logic", "LTLf", "Bayesian", "guardrails", "agentic RAG", "CPU"]
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Operating System :: OS Independent"]
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6.0"]
+calibrate = ["scikit-learn>=1.2"]
+api = ["fastapi>=0.115", "uvicorn>=0.30"]
+demo = ["gradio>=5,<7"]
+test = ["pytest>=7"]
+all = ["PyYAML>=6.0", "scikit-learn>=1.2", "fastapi>=0.115", "uvicorn>=0.30", "gradio>=5,<7", "pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["bayesguard*"]
+
+[project.scripts]
+bayesian-temporal-guard = "bayesguard.cli:main"

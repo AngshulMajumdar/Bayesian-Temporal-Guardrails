@@ -1,0 +1,5 @@
+# Source-data provenance and redistribution
+
+The compact file `experiments/replay_300_compact.txt` contains **modified derivative data**: 300 structured event-token sequences computed from the public `AmanPriyanshu/tool-reasoning-sft-RESEARCH-rlvr-env-retrieval-source` Hugging Face dataset, pinned commit `e6f949fd0081e727942acc01da27eb0a697eba75`. The originating dataset is offered under **Apache License 2.0**. Our extractor omits source text, questions, tool outputs, and original document IDs, retaining only event categories, ordering, corpus identity, and completion status. The code is under MIT; the source data attribution/license remains applicable to that derived data. License reference: https://www.apache.org/licenses/LICENSE-2.0 .
+
+No other underlying benchmark data or model checkpoints are redistributed in the product release. The synthetic observation scores in experiments are regenerated from the compact derived event labels and pseudorandom seeds; no extra model weights are distributed.

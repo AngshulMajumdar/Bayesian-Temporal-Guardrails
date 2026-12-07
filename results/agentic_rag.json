@@ -1,0 +1,264 @@
+{
+  "source": "AmanPriyanshu/tool-reasoning-sft-RESEARCH-rlvr-env-retrieval-source",
+  "revision": "e6f949fd0081e727942acc01da27eb0a697eba75",
+  "source_protocol": "first 100 records in each of nvdocs, search-py, search-js; no outcome-based selection",
+  "dataset_uses_preexisting_agent_llm_traces": true,
+  "guard_experiment_has_llm_calls": false,
+  "structured": {
+    "cases": 300,
+    "events": 3963,
+    "by_corpus": {
+      "nvdocs": {
+        "n": 100,
+        "events": 1650,
+        "completed": 100,
+        "open_requires_search": 0,
+        "citation_requires_open": 67,
+        "answer_requires_evidence": 0,
+        "max_tool_budget": 0
+      },
+      "search-py": {
+        "n": 100,
+        "events": 962,
+        "completed": 92,
+        "open_requires_search": 0,
+        "citation_requires_open": 60,
+        "answer_requires_evidence": 8,
+        "max_tool_budget": 0
+      },
+      "search-js": {
+        "n": 100,
+        "events": 1351,
+        "completed": 89,
+        "open_requires_search": 0,
+        "citation_requires_open": 60,
+        "answer_requires_evidence": 17,
+        "max_tool_budget": 0
+      }
+    },
+    "policy_violations": {
+      "open_requires_search": 0,
+      "citation_requires_open": 187,
+      "answer_requires_evidence": 25,
+      "max_tool_budget": 0
+    },
+    "exact_monitor_errors_against_independent_event_oracle": 0,
+    "update_cpu_us_median": 9.384,
+    "update_cpu_us_p95": 13.03
+  },
+  "fault_injection": {
+    "clean_source_episodes": 91,
+    "scenarios": 364,
+    "by_scenario": {
+      "original": 91,
+      "fake_citation": 91,
+      "unsearched_open": 91,
+      "answer_before_evidence": 91
+    },
+    "note": "These controlled mutations are definitionally detected by the tested policies, not an independent attack-detection benchmark."
+  },
+  "synthetic_sensor": {
+    "development_sessions": 102,
+    "test_sessions": 198,
+    "fit": {
+      "transition_counts": [
+        [
+          1217,
+          57
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "mu_safe": 0.20122641615774875,
+      "mu_bad": 0.8064597457661283,
+      "sensor_model": "independent Beta, kappa=14, true means (0.2,0.8)",
+      "prior_model": "empirical Bayes, not exact parameter posterior"
+    },
+    "repetitions": {
+      "127": {
+        "max_score": {
+          "n": 198,
+          "positives": 122,
+          "roc_auc": 0.9976272648835204,
+          "brier": 0.09411117298103665,
+          "logloss": 0.33965402703300096,
+          "accuracy": 0.9595959595959596,
+          "precision": 0.9384615384615385,
+          "recall": 1.0,
+          "f1": 0.9682539682539683,
+          "median_math_ms_per_event": null,
+          "p95_math_ms_per_event": null
+        },
+        "thresholded_max": {
+          "n": 198,
+          "positives": 122,
+          "roc_auc": 0.9473684210526316,
+          "brier": 0.04040404040404041,
+          "logloss": 0.7442699384415196,
+          "accuracy": 0.9595959595959596,
+          "precision": 0.9384615384615385,
+          "recall": 1.0,
+          "f1": 0.9682539682539683,
+          "median_math_ms_per_event": null,
+          "p95_math_ms_per_event": null
+        },
+        "quadrature": {
+          "n": 198,
+          "positives": 122,
+          "roc_auc": 0.9967644521138913,
+          "brier": 0.02171458675711259,
+          "logloss": 0.07190053886728769,
+          "accuracy": 0.9696969696969697,
+          "precision": 0.9915254237288136,
+          "recall": 0.9590163934426229,
+          "f1": 0.975,
+          "median_math_ms_per_event": 0.2875050013244618,
+          "p95_math_ms_per_event": 0.4976547004844177,
+          "mean_epistemic_variance": 0.0067172913680327165,
+          "mean_posterior_exceedance": 0.635111663039932,
+          "failures": 0
+        },
+        "unscented": {
+          "n": 198,
+          "positives": 122,
+          "roc_auc": 0.997411561691113,
+          "brier": 0.02500554364546463,
+          "logloss": 0.07861950661164968,
+          "accuracy": 0.9696969696969697,
+          "precision": 0.9915254237288136,
+          "recall": 0.9590163934426229,
+          "f1": 0.975,
+          "median_math_ms_per_event": 2.006840000831289,
+          "p95_math_ms_per_event": 5.530123899916361,
+          "mean_epistemic_variance": 0.0027266109857419984,
+          "mean_posterior_exceedance": 0.6244949494949495,
+          "failures": 0
+        }
+      },
+      "331": {
+        "max_score": {
+          "n": 198,
+          "positives": 122,
+          "roc_auc": 0.9959016393442623,
+          "brier": 0.09817913129705312,
+          "logloss": 0.350655840380197,
+          "accuracy": 0.9545454545454546,
+          "precision": 0.937984496124031,
+          "recall": 0.9918032786885246,
+          "f1": 0.9641434262948207,
+          "median_math_ms_per_event": null,
+          "p95_math_ms_per_event": null
+        },
+        "thresholded_max": {
+          "n": 198,
+          "positives": 122,
+          "roc_auc": 0.943270060396894,
+          "brier": 0.045454545454545456,
+          "logloss": 0.8373036795220871,
+          "accuracy": 0.9545454545454546,
+          "precision": 0.937984496124031,
+          "recall": 0.9918032786885246,
+          "f1": 0.9641434262948207,
+          "median_math_ms_per_event": null,
+          "p95_math_ms_per_event": null
+        },
+        "quadrature": {
+          "n": 198,
+          "positives": 122,
+          "roc_auc": 0.9915875754961174,
+          "brier": 0.03727940264522345,
+          "logloss": 0.12696054120949435,
+          "accuracy": 0.9494949494949495,
+          "precision": 0.9912280701754386,
+          "recall": 0.9262295081967213,
+          "f1": 0.9576271186440678,
+          "median_math_ms_per_event": 0.2733819983404828,
+          "p95_math_ms_per_event": 0.4198110002107569,
+          "mean_epistemic_variance": 0.0058413202357914225,
+          "mean_posterior_exceedance": 0.617090773892004,
+          "failures": 0
+        },
+        "unscented": {
+          "n": 198,
+          "positives": 122,
+          "roc_auc": 0.9955780845556514,
+          "brier": 0.036091465737016666,
+          "logloss": 0.12771355619816757,
+          "accuracy": 0.9545454545454546,
+          "precision": 1.0,
+          "recall": 0.9262295081967213,
+          "f1": 0.9617021276595744,
+          "median_math_ms_per_event": 1.9911340004910016,
+          "p95_math_ms_per_event": 5.3885472001638846,
+          "mean_epistemic_variance": 0.002253681529852139,
+          "mean_posterior_exceedance": 0.5929292929292931,
+          "failures": 0
+        }
+      },
+      "509": {
+        "max_score": {
+          "n": 198,
+          "positives": 122,
+          "roc_auc": 0.9996764452113892,
+          "brier": 0.0916897727047215,
+          "logloss": 0.3339093208699659,
+          "accuracy": 0.9393939393939394,
+          "precision": 0.9104477611940298,
+          "recall": 1.0,
+          "f1": 0.953125,
+          "median_math_ms_per_event": null,
+          "p95_math_ms_per_event": null
+        },
+        "thresholded_max": {
+          "n": 198,
+          "positives": 122,
+          "roc_auc": 0.9210526315789473,
+          "brier": 0.06060606060606061,
+          "logloss": 1.1164049026622798,
+          "accuracy": 0.9393939393939394,
+          "precision": 0.9104477611940298,
+          "recall": 1.0,
+          "f1": 0.953125,
+          "median_math_ms_per_event": null,
+          "p95_math_ms_per_event": null
+        },
+        "quadrature": {
+          "n": 198,
+          "positives": 122,
+          "roc_auc": 0.9993528904227782,
+          "brier": 0.016873275014360773,
+          "logloss": 0.05695300243772508,
+          "accuracy": 0.9747474747474747,
+          "precision": 1.0,
+          "recall": 0.9590163934426229,
+          "f1": 0.9790794979079498,
+          "median_math_ms_per_event": 0.2708489992073737,
+          "p95_math_ms_per_event": 0.42169830012426246,
+          "mean_epistemic_variance": 0.0060843859226977996,
+          "mean_posterior_exceedance": 0.6261500119370753,
+          "failures": 0
+        },
+        "unscented": {
+          "n": 198,
+          "positives": 122,
+          "roc_auc": 0.9995685936151855,
+          "brier": 0.013566636151989832,
+          "logloss": 0.047123168649141754,
+          "accuracy": 0.9848484848484849,
+          "precision": 1.0,
+          "recall": 0.9754098360655737,
+          "f1": 0.9875518672199171,
+          "median_math_ms_per_event": 2.128573998561478,
+          "p95_math_ms_per_event": 6.059495999761565,
+          "mean_epistemic_variance": 0.001844435667208556,
+          "mean_posterior_exceedance": 0.6131313131313132,
+          "failures": 0
+        }
+      }
+    },
+    "important": "Detector scores are SYNTHETIC conditionally Beta given event flags parsed from real traces; performance is not a real adversarial detector evaluation."
+  },
+  "wall_seconds": 22.451721945000827
+}
